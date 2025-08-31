@@ -87,7 +87,22 @@ async def create_room():
     return {"room_id": room_id, "url": f"/room/{room_id}"}
 
 
+# Добавляем в начало файла
+import os
+from fastapi.middleware.cors import CORSMiddleware
+
+# Добавляем после создания app
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Для продакшена укажите конкретные домены
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Меняем запуск в конце
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run(app, host="0.0.0.0", port=port)
