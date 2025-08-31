@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Комната для рисования - {{ room_id }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="drawing-board">
+        <div class="toolbar">
+            <button class="tool active" data-tool="pen">✏️ Карандаш</button>
+            <button class="tool" data-tool="brush">🖌️ Кисть</button>
+            <input type="color" id="colorPicker" class="color-picker" value="#000000">
+            <button id="clearBtn">🧹 Очистить</button>
+
+            <div class="share-link">
+                Комната: <strong>{{ room_id }}</strong>
+                <button onclick="copyRoomLink()" class="btn-copy">📋 Копировать ссылку</button>
+            </div>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="drawingCanvas"></canvas>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

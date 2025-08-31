@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Совместная доска для рисования</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Совместное рисование</h1>
+        <p>Создайте комнату и пригласите друзей рисовать вместе в реальном времени!</p>
+
+        <div class="room-form">
+            <button onclick="createRoom()">Создать новую комнату</button>
+
+            <div class="input-group">
+                <p>Или присоединиться к существующей:</p>
+                <input type="text" id="roomIdInput" placeholder="Введите ID комнаты">
+                <button onclick="joinRoom()">Присоединиться</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
